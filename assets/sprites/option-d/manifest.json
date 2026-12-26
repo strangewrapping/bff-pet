@@ -1,0 +1,86 @@
+{
+  "name": "whale_maid_celeste_option_d",
+  "version": "2.0-original-exact",
+  "frame_width": 36,
+  "frame_height": 34,
+  "anchor_x": 20,
+  "anchor_y": 31,
+  "recommended_scale": 6,
+  "frames": [
+    {
+      "index": 0,
+      "pose": "idle",
+      "file": "frames/idle_0.png"
+    },
+    {
+      "index": 1,
+      "pose": "idle_breathe",
+      "file": "frames/idle_1.png"
+    },
+    {
+      "index": 2,
+      "pose": "blink",
+      "file": "frames/blink.png"
+    },
+    {
+      "index": 3,
+      "pose": "walk_0",
+      "file": "frames/walk_0.png"
+    },
+    {
+      "index": 4,
+      "pose": "walk_1",
+      "file": "frames/walk_1.png"
+    },
+    {
+      "index": 5,
+      "pose": "walk_2",
+      "file": "frames/walk_2.png"
+    },
+    {
+      "index": 6,
+      "pose": "walk_3",
+      "file": "frames/walk_3.png"
+    },
+    {
+      "index": 7,
+      "pose": "jump",
+      "file": "frames/jump.png"
+    },
+    {
+      "index": 8,
+      "pose": "fall",
+      "file": "frames/fall.png"
+    },
+    {
+      "index": 9,
+      "pose": "dash",
+      "file": "frames/dash.png"
+    },
+    {
+      "index": 10,
+      "pose": "sleep_0",
+      "file": "frames/sleep_0.png"
+    },
+    {
+      "index": 11,
+      "pose": "sleep_1",
+      "file": "frames/sleep_1.png"
+    },
+    {
+      "index": 12,
+      "pose": "drag_0",
+      "file": "frames/drag_0.png"
+    },
+    {
+      "index": 13,
+      "pose": "drag_1",
+      "file": "frames/drag_1.png"
+    },
+    {
+      "index": 14,
+      "pose": "happy",
+      "file": "frames/happy.png"
+    }
+  ]
+}

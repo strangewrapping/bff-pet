@@ -1,0 +1,24 @@
+# Runtime, local overrides & secrets (never commit)
+runtime/
+AGENTS.local.md
+*.local.*
+*.local.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*.secret.*
+*.secrets.*
+credentials.json
+*credential*.json
+
+# Python / Node / OS artifacts
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
