@@ -60,7 +60,7 @@ task_id: TASK-003
   * 单测全绿：`TASK-003` `34/34`、`TASK-002` `29/29`、`TASK-001` `30/30`（0 failed）
   * 满载压测（3 行+400 粒子 500 帧，`minVisibleParticles=400, minActiveLines=3`）：`P50=0.0881ms` / `P95=0.2965ms`（< 4ms）/ `Max=1.1985ms`；`smoke` 400 满载 `P95=0.0794ms`
   * 门禁：`check_repo_rules.mjs` `PASSED (0 issues)`，`Privacy-Scanned: 38`，`Open Patches: 0/3`
-* **视觉签收与补丁核查**：`docs/evidence/TASK-003/{report.json,four_backdrops_2x2.png,smoke_burst_moment.png}`（共 500KB ≤ 2MB）与 `TASK-002/report.json` 已落盘；用户确认第一阶段默认参数与视觉通过；无 `[TEMP-PATCH]`，已更新 `AGENTS.md` 并归档。
+* **视觉签收与补丁核查**：冻结前修正连续多行溢出提前化烟坐标为 `Math.min(ex.currentY, ex.targetY)`，重捕 `docs/evidence/TASK-003/{four_backdrops_2x2.png,smoke_burst_moment.png}`（总计 524KB ≤ 2MB）并更新 `report.json`；核心 6 模块首行加 `[FROZEN]` 并以 64 位 SHA-256 入 `FROZEN_REGISTRY.md`，打 `milestone-p1-v1.0` Tag；无 `[TEMP-PATCH]`。
 
 ## 7. 中断交接点（Handoff Checkpoint）
-* **当前状态**：`completed` — 第一部分（`@bff-pet/text-engine` 全部 3 张任务书）已验收归档；待用户确认冻结核心 6 模块并打 `milestone-p1-v1.0` Tag，随即开展第二部分（动作与多帧步态）开源调研与立项。
+* **当前状态**：`completed` — 第一部分已整包冻结（`CORE-TEXT-01..06`，`milestone-p1-v1.0`），阶段 Doc GC 完成；第二部分按 `TASK-004` → `TASK-005` → `TASK-006` 推进。

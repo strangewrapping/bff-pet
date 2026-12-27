@@ -1,4 +1,4 @@
-/**
+/** [FROZEN] CORE-TEXT-03 (v1.0) — Read-only; CR required before modification.
  * @bff-pet/text-engine pixel smoke engine (MC torch square-smoke dissipation).
  * Pure ESM, zero external dependencies, zero Node IO, zero DOM hard bindings.
  * Uses a preallocated TypedArray pool so update() and render() allocate zero objects.

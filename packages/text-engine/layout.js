@@ -1,4 +1,4 @@
-/**
+/** [FROZEN] CORE-TEXT-04 (v1.0) — Read-only; CR required before modification.
  * @bff-pet/text-engine handwritten layout, spacing, and per-character pose engine.
  * Pure ESM, zero external dependencies, zero Node IO, zero DOM hard bindings.
  * Handles dynamic-height wrapping, relaxed handwritten spacing, deterministic

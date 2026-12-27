@@ -1,4 +1,4 @@
-/**
+/** [FROZEN] CORE-TEXT-05 (v1.0) — Read-only; CR required before modification.
  * @bff-pet/text-engine 4-pass anti-backdrop handwritten text renderer.
  * Pure ESM, zero external dependencies, zero Node IO, zero DOM hard bindings.
  * Owns a single smoke instance, rises overflowing lines one full line before
@@ -119,7 +119,7 @@ function emitLineToSmoke(state, line, lineOriginX, lineOriginY) {
 function flushExitingLinesToSmoke(state) {
   for (let i = 0; i < state.exitingLines.length; i++) {
     const ex = state.exitingLines[i];
-    emitLineToSmoke(state, ex.line, getLineOriginX(ex.line, state.cfg), ex.currentY);
+    emitLineToSmoke(state, ex.line, getLineOriginX(ex.line, state.cfg), Math.min(ex.currentY, ex.targetY));
   }
   state.exitingLines.length = 0;
 }

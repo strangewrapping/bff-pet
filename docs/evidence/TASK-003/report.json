@@ -1,8 +1,8 @@
 {
   "taskId": "TASK-003",
-  "timestamp": "2026-12-27T06:18:14.488Z",
+  "timestamp": "2026-12-27T06:36:09.840Z",
   "nodeVersion": "v20.17.0",
-  "durationMs": 139.24,
+  "durationMs": 102.74,
   "tests": {
     "total": 34,
     "passed": 34,
@@ -16,9 +16,9 @@
       "dtMs": 16.67,
       "minVisibleParticles": 400,
       "minActiveLines": 3,
-      "p50Ms": 0.0881,
-      "p95Ms": 0.2965,
-      "maxMs": 1.1985,
+      "p50Ms": 0.0772,
+      "p95Ms": 0.2408,
+      "maxMs": 0.825,
       "slaBudgetP95Ms": 4
     }
   },

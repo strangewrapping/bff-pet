@@ -1,4 +1,4 @@
-/**
+/** [FROZEN] CORE-TEXT-01 (v1.0) — Read-only; CR required before modification.
  * 三模样式码流式解析器（零运行时依赖、零 node:* IO，纯 ES Module）
  * 职责：将单字精准码(字#CSAVDD)、区间继承码(@#CSAVDD...@#0)与语义标签({c,s,a,v,d}...{/})
  *       统一编译为逐字状态队列 GlyphToken[]，支持批量与任意 UTF-16 分片流式解析。

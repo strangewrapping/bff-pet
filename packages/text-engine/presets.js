@@ -1,4 +1,4 @@
-/**
+/** [FROZEN] CORE-TEXT-02 (v1.0) — Read-only; CR required before modification.
  * 纯内存预设模板管理器（零运行时依赖、零 node:* IO，纯 ES Module）
  * 职责：管理可自定义桌宠话术模板、{{var}} 变量替换与防样式码注入渲染，联动 parser.js 输出 GlyphToken[]。
  * 依赖：./parser.js（可在浏览器与 Node.js >= 20 直接运行）。

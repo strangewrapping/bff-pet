@@ -1,4 +1,4 @@
-/**
+/** [FROZEN] CORE-TEXT-06 (v1.0) — Read-only; CR required before modification.
  * @bff-pet/text-engine unified SDK facade and priority preemption orchestrator.
  * Pure ESM, zero external dependencies, zero Node IO, zero DOM hard bindings.
  * Re-exports parser, presets, smoke, and renderer APIs; drives typewriter pacing

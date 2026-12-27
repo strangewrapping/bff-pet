@@ -328,15 +328,20 @@ runTest("10_overflow_rises_one_full_line_before_smoke_with_zero_overlap", () => 
   assert.ok(r.getSmokeStats().totalSpawned > 0);
 });
 
-runTest("11_rapid_overflow_flushes_previous_exiting_line_to_prevent_pileup", () => {
-  const r = createTextRenderer({ maxLines: 2, baseFontSize: 16, originY: 120 });
-  r.appendTokens(parseStyledText("行1\n行2\n行3"));
-  assert.equal(r.getState().exitingCount, 1);
-  r.update(60);
-  // Trigger another overflow before first exiting line finishes rising
-  r.appendTokens(parseStyledText("\n行4"));
+runTest("11_rapid_overflow_flushes_previous_exiting_line_above_origin_without_pileup", () => {
+  const spawnYs = [];
+  const realSmoke = createSmokeSystem({ rng: makePrng(11), waveSpreadMs: 0, jitterMs: 0 });
+  const spySmoke = {
+    ...realSmoke,
+    spawnFromPoints(pts, ox, oy, lw, opts) { spawnYs.push(oy); return realSmoke.spawnFromPoints(pts, ox, oy, lw, opts); },
+    spawnFromImageData(img, ox, oy, opts) { spawnYs.push(oy); return realSmoke.spawnFromImageData(img, ox, oy, opts); }
+  };
+  const r = createTextRenderer({ maxLines: 2, baseFontSize: 16, originY: 120, smokeSystem: spySmoke });
+  const lineH = Math.ceil(16 * 1.55);
+  r.appendTokens(parseStyledText("行1\n行2\n行3\n行4"));
   assert.equal(r.getState().exitingCount, 1, "must never pile up multiple exiting lines");
   assert.equal(r.getState().exitingLines[0].text, "行2");
+  assert.ok(spawnYs.length === 1 && spawnYs[0] <= 120 - lineH, `early-flushed smoke Y=${spawnYs[0]} must be <= targetY (${120 - lineH})`);
   assert.ok(r.getSmokeStats().totalSpawned > 0, "previous exiting line flushed immediately to smoke");
 });
 
