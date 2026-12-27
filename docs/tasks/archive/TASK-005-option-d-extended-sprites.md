@@ -1,6 +1,6 @@
 ---
 tier: L2
-status: active
+status: completed
 max_lines: 220
 max_bytes: 9216
 last_verified: 2026-12-27
@@ -66,9 +66,12 @@ task_id: TASK-005
   ```
 
 ## 6. 实测验收数据回填（未填视为未完成）
-* **执行时间与运行时**：*(待执行)*
-* **量化实测输出**：*(待回填)*
-* **视觉签收与补丁核查**：*(待核查)*
+* **执行时间与运行时**：`2026-12-27` | `Node v20.17.0`、`Python 3.9.0`（Win10 自动化全量门禁实测）
+* **量化实测输出**：
+  * 确定性构建：连跑两次 `python -B assets/sprites/option-d-v2/build_sprites.py`，`whale_maid_v2_sheet.png`（`3004B829...116663`）与 `manifest.json`（`3787E28A...36ACBC`）SHA-256 100% 一致，零 `__pycache__/`
+  * 资产与回归门禁：`node --check` `ExitCode=0`；`test_option_d_v2_assets.mjs` `20/20 passed`（26 帧 `936×34`、15 clips、11 原版帧 0 差、原色板子集、`walk` 6 帧循环、`fall->fall_mid` 与 `cover_eyes` 原生命中 `fallbackUsed===false`）；`test_pet_renderer.mjs` `32/32`（`P95=0.0049ms`）；第一部分回归 `93/93`；全仓 `145/145 passed`
+  * 规范门禁：`check_repo_rules.mjs` `PASSED (0 issues)`，`Frozen: 8/8`，`Open Patches: 0/3`；`docs/evidence/TASK-005/` 总计 `91.7 KB`（2 张 PNG ≤ `2 MB`）
+* **视觉签收与补丁核查**：已通过 6x 预览图人工复核与 `walk_2`/`cover_eyes` 定点精修签收；无 `[TEMP-PATCH]`；已清 `runtime/scratch/`、更新 `AGENTS.md` 并归档。
 
 ## 7. 中断交接点（Handoff Checkpoint）
-* **当前状态**：`active` — 已获评审批准，先提交本任务书基线，随即实现 `build_sprites.py`、导出 26 帧扩展集、跑通自动化门禁并交付 6x 预览图人工视觉签收。
+* **当前状态**：`completed` — 已收口归档；下一步起草 `TASK-006`（物理提拉 / 分部位点击 / 互动调试台）。

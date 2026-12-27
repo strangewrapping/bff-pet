@@ -11,7 +11,7 @@ last_verified: 2026-12-27
 ## 1. 定位、进度与环境快照
 * **定位**：`<REPO_ROOT>`（本机实际路径见不入库的 `AGENTS.local.md`），《Celeste》像素风鲸鱼娘动态桌宠（微内核，支持独立桌面与客户端嵌入，插件按需部署）。
 * **推进顺序**：① `packages/text-engine/`（已冻结 `milestone-p1-v1.0`）→ ② 动作与多帧步态（`TASK-004`/`005`/`006`）→ ③ 跟随、碰撞与双宿主。
-* **当前状态**：第一部分已冻结（`CORE-ASSET-01/02`、`CORE-TEXT-01..06`，`milestone-p1-v1.0`，`93/93` 单测）；第二部分已完成 `RES-002` 与 `TASK-004`（`packages/pet-renderer/` 4 模块，`32/32` 单测，1000 帧 P95 `0.0048ms`，已归档）；下一步起草 `TASK-005`（Option D 扩展精灵帧集与像素视觉签收），随后 `TASK-006`（物理提拉/分部位点击/调试台）。
+* **当前状态**：第一部分已冻结（`CORE-ASSET-01/02`、`CORE-TEXT-01..06`，`milestone-p1-v1.0`，`93/93` 单测）；第二部分已完成 `RES-002`、`TASK-004`（`packages/pet-renderer/` 4 模块，`32/32` 单测，P95 `0.0049ms`）与 `TASK-005`（`assets/sprites/option-d-v2/` 26 帧扩展精灵集，`20/20` 单测，全仓 `145/145`，已归档）；下一步起草 `TASK-006`（物理提拉/分部位点击/互动调试台）。
 * **运行环境**：Win10 `1920x1080`；Node `v20.17.0`；Python `3.9.0`（缺 `PyQt6` QtCore DLL）；Git `2.56.0`；**PowerShell 7.7.1（`pwsh`，支持 `&&` 与默认 UTF-8；给用户跑的命令首行必加 `cd "<本地仓库路径>"`，见 `AGENTS.local.md`）**。
 
 ## 2. 六条绝对红线

@@ -1,0 +1,441 @@
+{
+  "name": "whale_maid_celeste_option_d_v2",
+  "version": "2.2-extracted-26f",
+  "frame_width": 36,
+  "frame_height": 34,
+  "anchor_x": 20,
+  "anchor_y": 31,
+  "recommended_scale": 6,
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle",
+        "idle_breathe"
+      ],
+      "loop": true,
+      "durationMs": 520
+    },
+    "walk": {
+      "frames": [
+        "walk_0",
+        "walk_1",
+        "walk_2",
+        "walk_3",
+        "walk_4",
+        "walk_5"
+      ],
+      "loop": true,
+      "durationMs": 105
+    },
+    "jump": {
+      "frames": [
+        "jump"
+      ],
+      "loop": false,
+      "durationMs": 240
+    },
+    "fall": {
+      "frames": [
+        "fall_mid"
+      ],
+      "loop": true,
+      "durationMs": 180
+    },
+    "fall_low": {
+      "frames": [
+        "fall_low"
+      ],
+      "loop": true,
+      "durationMs": 180
+    },
+    "fall_mid": {
+      "frames": [
+        "fall_mid"
+      ],
+      "loop": true,
+      "durationMs": 180
+    },
+    "fall_high": {
+      "frames": [
+        "fall_high"
+      ],
+      "loop": true,
+      "durationMs": 140
+    },
+    "land": {
+      "frames": [
+        "land_squash"
+      ],
+      "loop": false,
+      "durationMs": 140
+    },
+    "dash": {
+      "frames": [
+        "dash"
+      ],
+      "loop": false,
+      "durationMs": 180
+    },
+    "sleep": {
+      "frames": [
+        "sleep_0",
+        "sleep_1"
+      ],
+      "loop": true,
+      "durationMs": 680
+    },
+    "drag": {
+      "frames": [
+        "drag_0",
+        "drag_1"
+      ],
+      "loop": true,
+      "durationMs": 160
+    },
+    "happy": {
+      "frames": [
+        "happy"
+      ],
+      "loop": false,
+      "durationMs": 650
+    },
+    "wall_cling": {
+      "frames": [
+        "wall_cling_0",
+        "wall_cling_1"
+      ],
+      "loop": true,
+      "durationMs": 420
+    },
+    "floor_loaf": {
+      "frames": [
+        "floor_loaf_0",
+        "floor_loaf_1"
+      ],
+      "loop": true,
+      "durationMs": 540
+    },
+    "cover_eyes": {
+      "frames": [
+        "cover_eyes_0",
+        "cover_eyes_1"
+      ],
+      "loop": true,
+      "durationMs": 400
+    }
+  },
+  "frames": [
+    {
+      "index": 0,
+      "pose": "idle",
+      "file": "frames/whale_idle.png",
+      "headTopY": 5,
+      "contentBounds": {
+        "minX": 6,
+        "minY": 5,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 1,
+      "pose": "idle_breathe",
+      "file": "frames/whale_idle_breathe.png",
+      "headTopY": 6,
+      "contentBounds": {
+        "minX": 6,
+        "minY": 6,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 2,
+      "pose": "blink",
+      "file": "frames/whale_blink.png",
+      "headTopY": 5,
+      "contentBounds": {
+        "minX": 6,
+        "minY": 5,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 3,
+      "pose": "walk_0",
+      "file": "frames/whale_walk_0.png",
+      "headTopY": 4,
+      "contentBounds": {
+        "minX": 3,
+        "minY": 4,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 4,
+      "pose": "walk_1",
+      "file": "frames/whale_walk_1.png",
+      "headTopY": 4,
+      "contentBounds": {
+        "minX": 3,
+        "minY": 4,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 5,
+      "pose": "walk_2",
+      "file": "frames/whale_walk_2.png",
+      "headTopY": 2,
+      "contentBounds": {
+        "minX": 1,
+        "minY": 2,
+        "maxX": 26,
+        "maxY": 30
+      }
+    },
+    {
+      "index": 6,
+      "pose": "walk_3",
+      "file": "frames/whale_walk_3.png",
+      "headTopY": 4,
+      "contentBounds": {
+        "minX": 3,
+        "minY": 4,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 7,
+      "pose": "walk_4",
+      "file": "frames/whale_walk_4.png",
+      "headTopY": 4,
+      "contentBounds": {
+        "minX": 3,
+        "minY": 4,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 8,
+      "pose": "walk_5",
+      "file": "frames/whale_walk_5.png",
+      "headTopY": 2,
+      "contentBounds": {
+        "minX": 1,
+        "minY": 2,
+        "maxX": 26,
+        "maxY": 30
+      }
+    },
+    {
+      "index": 9,
+      "pose": "jump",
+      "file": "frames/whale_jump.png",
+      "headTopY": 4,
+      "contentBounds": {
+        "minX": 4,
+        "minY": 4,
+        "maxX": 26,
+        "maxY": 30
+      }
+    },
+    {
+      "index": 10,
+      "pose": "fall_low",
+      "file": "frames/whale_fall_low.png",
+      "headTopY": 2,
+      "contentBounds": {
+        "minX": 3,
+        "minY": 2,
+        "maxX": 26,
+        "maxY": 30
+      }
+    },
+    {
+      "index": 11,
+      "pose": "fall_mid",
+      "file": "frames/whale_fall_mid.png",
+      "headTopY": 8,
+      "contentBounds": {
+        "minX": 1,
+        "minY": 8,
+        "maxX": 27,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 12,
+      "pose": "fall_high",
+      "file": "frames/whale_fall_high.png",
+      "headTopY": 2,
+      "contentBounds": {
+        "minX": 3,
+        "minY": 2,
+        "maxX": 31,
+        "maxY": 30
+      }
+    },
+    {
+      "index": 13,
+      "pose": "land_squash",
+      "file": "frames/whale_land_squash.png",
+      "headTopY": 6,
+      "contentBounds": {
+        "minX": 1,
+        "minY": 6,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 14,
+      "pose": "dash",
+      "file": "frames/whale_dash.png",
+      "headTopY": 6,
+      "contentBounds": {
+        "minX": 3,
+        "minY": 6,
+        "maxX": 29,
+        "maxY": 29
+      }
+    },
+    {
+      "index": 15,
+      "pose": "sleep_0",
+      "file": "frames/whale_sleep_0.png",
+      "headTopY": 9,
+      "contentBounds": {
+        "minX": 4,
+        "minY": 9,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 16,
+      "pose": "sleep_1",
+      "file": "frames/whale_sleep_1.png",
+      "headTopY": 5,
+      "contentBounds": {
+        "minX": 4,
+        "minY": 5,
+        "maxX": 29,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 17,
+      "pose": "drag_0",
+      "file": "frames/whale_drag_0.png",
+      "headTopY": 4,
+      "contentBounds": {
+        "minX": 3,
+        "minY": 4,
+        "maxX": 25,
+        "maxY": 30
+      }
+    },
+    {
+      "index": 18,
+      "pose": "drag_1",
+      "file": "frames/whale_drag_1.png",
+      "headTopY": 5,
+      "contentBounds": {
+        "minX": 6,
+        "minY": 5,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 19,
+      "pose": "happy",
+      "file": "frames/whale_happy.png",
+      "headTopY": 0,
+      "contentBounds": {
+        "minX": 6,
+        "minY": 0,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 20,
+      "pose": "wall_cling_0",
+      "file": "frames/whale_wall_cling_0.png",
+      "headTopY": 1,
+      "contentBounds": {
+        "minX": 10,
+        "minY": 1,
+        "maxX": 31,
+        "maxY": 32
+      }
+    },
+    {
+      "index": 21,
+      "pose": "wall_cling_1",
+      "file": "frames/whale_wall_cling_1.png",
+      "headTopY": 2,
+      "contentBounds": {
+        "minX": 10,
+        "minY": 2,
+        "maxX": 31,
+        "maxY": 32
+      }
+    },
+    {
+      "index": 22,
+      "pose": "floor_loaf_0",
+      "file": "frames/whale_floor_loaf_0.png",
+      "headTopY": 13,
+      "contentBounds": {
+        "minX": 2,
+        "minY": 13,
+        "maxX": 28,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 23,
+      "pose": "floor_loaf_1",
+      "file": "frames/whale_floor_loaf_1.png",
+      "headTopY": 14,
+      "contentBounds": {
+        "minX": 2,
+        "minY": 14,
+        "maxX": 28,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 24,
+      "pose": "cover_eyes_0",
+      "file": "frames/whale_cover_eyes_0.png",
+      "headTopY": 4,
+      "contentBounds": {
+        "minX": 2,
+        "minY": 4,
+        "maxX": 26,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 25,
+      "pose": "cover_eyes_1",
+      "file": "frames/whale_cover_eyes_1.png",
+      "headTopY": 5,
+      "contentBounds": {
+        "minX": 2,
+        "minY": 5,
+        "maxX": 26,
+        "maxY": 31
+      }
+    }
+  ]
+}

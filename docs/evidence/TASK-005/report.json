@@ -1,0 +1,20 @@
+{
+  "taskId": "TASK-005",
+  "timestamp": "2026-12-27T10:39:13.171Z",
+  "nodeVersion": "v20.17.0",
+  "durationMs": 72.92,
+  "tests": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "failures": []
+  },
+  "assets": {
+    "frameCount": 26,
+    "sheetSize": "936x34",
+    "clipsCount": 15,
+    "reusedFrozenCount": 11,
+    "newPosesCount": 15
+  },
+  "exitCode": 0
+}
