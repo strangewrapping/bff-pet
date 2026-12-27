@@ -1,6 +1,6 @@
 ---
 tier: L2
-status: active
+status: completed
 max_lines: 220
 max_bytes: 9216
 last_verified: 2026-12-27
@@ -57,9 +57,12 @@ task_id: TASK-004
   ```
 
 ## 6. 实测验收数据回填（未填视为未完成）
-* **执行时间与运行时**：*(待执行)*
-* **量化实测输出**：*(待回填)*
-* **证据与补丁核查**：*(待核查)*
+* **执行时间与运行时**：`2026-12-27` | `Node v20.17.0`（Win10 自动化全量门禁实测）
+* **量化实测输出**：
+  * 规模与语法：`atlas.js`(260行/fn≤47)、`state-machine.js`(326行/fn≤49)、`renderer.js`(68行/fn≤41)、`index.js`(101行/fn≤43) 均无 BOM UTF-8+LF、零 `node:*`/DOM、`node --check` `ExitCode=0`
+  * 单测与压测：`test_pet_renderer.mjs` `32/32 passed`（实测扫描冻结 Option D 精灵表 `headTopY`）；1000 帧 `update()+render()` `P50=0.003ms` / `P95=0.0048ms`（`< 1ms`）/ `Max=0.3174ms`；第一部分回归 `93/93 passed`
+  * 门禁：`check_repo_rules.mjs` `PASSED (0 issues)`，`Frozen: 8/8`，`Open Patches: 0/3`
+* **证据与补丁核查**：`docs/evidence/TASK-004/report.json`；无 `[TEMP-PATCH]`；已更新 `AGENTS.md` 并归档。
 
 ## 7. 中断交接点（Handoff Checkpoint）
-* **当前状态**：`active` — 已获用户批准，先提交 `RES-002` 与本任务书基线，随即实现 `packages/pet-renderer/` 与门禁测试。
+* **当前状态**：`completed` — 已收口归档；下一步起草 `TASK-005`（Option D 扩展精灵帧集与像素视觉签收）。

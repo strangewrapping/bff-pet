@@ -1,0 +1,12 @@
+{
+  "name": "@bff-pet/pet-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./atlas": "./atlas.js",
+    "./state-machine": "./state-machine.js",
+    "./renderer": "./renderer.js"
+  }
+}
