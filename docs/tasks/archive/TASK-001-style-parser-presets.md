@@ -1,6 +1,6 @@
 ---
 tier: L2
-status: active
+status: completed
 max_lines: 220
 max_bytes: 9216
 last_verified: 2026-12-27
@@ -71,9 +71,13 @@ task_id: TASK-001
 * **证据与性能**：默认运行不写文件；传 `--write-report` 生成 `docs/evidence/TASK-001/report.json`（`taskId, timestamp, nodeVersion, tests, benchmarks, exitCode`）。10k 字符三模混合文本 5 次 warmup / 20 次采样：批量 P95 `< 30 ms`，chunk=3 流式 P95 `< 45 ms`；单测 ≥ 28 条 `100%` 通过，`check_repo_rules.mjs` `0 issues`。
 
 ## 6. 实测验收数据回填（未填视为未完成）
-* **执行时间与运行时**：*(待执行)*
-* **量化实测输出**：*(待回填)*
-* **证据与补丁核查**：*(待核查)*
+* **执行时间与运行时**：`2026-12-27` | `Node v20.17.0`（Windows 10 PowerShell 5.1 人工复跑 + 自动化门禁双验证）
+* **量化实测输出**：
+  * 语法检查（`parser.js` / `presets.js` / `test_parser_presets.mjs`）：`ExitCode = 0`
+  * 单元测试：`30/30 passed (0 failed)`（自动化耗时 `394.9 ms`，用户本机复跑 `323.9 ms`；黄金不变量 `1/2/3/随机` UTF-16 切片 100% 等价）
+  * 10,000 字符三模混合压测（5 warmup / 20 采样，产出 `2824` tokens）：证据基线 `batch P95 = 7.616 ms`（< 30 ms）、`stream(chunk=3) P95 = 7.972 ms`（< 45 ms）；用户本机复跑 `batch P95 = 7.096 ms`、`stream(chunk=3) P95 = 7.454 ms`
+  * 规范与防泄露门禁（`check_repo_rules.mjs`）：`PASSED (0 issues, ExitCode=0)`，`Git Privacy: OK (noreply)`，`Frozen: 2/2 Locked`，`Open Patches: 0/3`，`Privacy-Scanned: 24`
+* **证据与补丁核查**：`docs/evidence/TASK-001/report.json`；`无 [TEMP-PATCH]`；`runtime/scratch/` 无残留；已同步 `AGENTS.md` 并归档至 `docs/tasks/archive/`。
 
 ## 7. 中断交接点（Handoff Checkpoint）
-* **当前状态**：`active`（已获用户批准）— 已提交 `RES-001` 与 `TASK-001` 作为开工前干净基线，进入编码与单测门禁阶段。
+* **当前状态**：`completed` — 全部门禁通过并获用户本地复跑确认，已收口归档。

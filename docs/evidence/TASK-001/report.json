@@ -1,0 +1,25 @@
+{
+  "taskId": "TASK-001",
+  "timestamp": "2026-12-26T16:12:11.296Z",
+  "nodeVersion": "v20.17.0",
+  "durationMs": 394.9,
+  "tests": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "failures": []
+  },
+  "benchmarks": {
+    "inputChars": 10000,
+    "outputTokens": 2824,
+    "warmupRuns": 5,
+    "sampleRuns": 20,
+    "batchP95Ms": 7.616,
+    "streamChunk3P95Ms": 7.972,
+    "budgets": {
+      "batchP95Ms": 30,
+      "streamChunk3P95Ms": 45
+    }
+  },
+  "exitCode": 0
+}

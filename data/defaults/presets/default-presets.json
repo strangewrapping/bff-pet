@@ -1,0 +1,29 @@
+{
+  "greeting": {
+    "template": "@#113100你好呀，{{user}}！@#0今天也要一起加油~🐳#124200",
+    "defaults": {
+      "user": "小伙伴"
+    },
+    "description": "默认上线问候语"
+  },
+  "ai_task_done": {
+    "template": "@#514100{{task}}@#0 已经跑完啦！{c:3,s:1.25,a:bounce,v:1}快来看看~{/}",
+    "defaults": {
+      "task": "任务"
+    },
+    "description": "AI 或后台构建任务完成提醒"
+  },
+  "warn_high_cpu": {
+    "template": "{c:2,s:1.25,a:shake,v:2}注意!{/} {{process}} 占用达到 {{percent}}%，有点烫手啦…",
+    "defaults": {
+      "process": "系统",
+      "percent": "90"
+    },
+    "description": "高负载告警提示"
+  },
+  "privacy_hint": {
+    "template": "{c:6,s:0.85,a:breathe,v:1}我捂住眼睛啦，绝对不偷看~{/}",
+    "defaults": {},
+    "description": "隐私蒙眼回避可选极简提示"
+  }
+}
