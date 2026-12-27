@@ -1,6 +1,6 @@
 ---
 tier: L2
-status: active
+status: completed
 max_lines: 220
 max_bytes: 9216
 last_verified: 2026-12-27
@@ -64,9 +64,15 @@ task_id: TASK-002
 * **证据与满载压测 SLA**：默认不写文件；`--write-report` 生成与 `TASK-001` 同构的 `docs/evidence/TASK-002/report.json`（顶层 `taskId, timestamp, nodeVersion, durationMs, tests, benchmarks, exitCode`）。压测 `50` warmup + `1000` 采样（`dtMs=16.67`），用 `lifeMinMs=lifeMaxMs=20000, waveSpreadMs=0, jitterMs=0`（横跨三阶段不早亡）且帧计时外兜底补满，全程 `activeCount===visibleCount===400`，`benchmarks` 记 `minActiveCount`/`minVisibleCount`（须 `===400`）；`update()` 与 `update()+mock render()` P95 均 `< 4.0 ms`；单测 `100%`，`check_repo_rules.mjs` `0 issues`。
 
 ## 6. 实测验收数据回填（未填视为未完成）
-* **执行时间与运行时**：*(待执行)*
-* **量化实测输出**：*(待回填)*
-* **证据与补丁核查**：*(待核查)*
+* **执行时间与运行时**：`2026-12-27` | `Node v20.17.0`（Windows 10 PowerShell 5.1 自动化门禁全套实测）
+* **量化实测输出**：
+  * 语法与结构检查：`smoke.js`（`328` 行 ≤ 340，最长函数 `34` 行 ≤ 50，无 BOM UTF-8 + LF）与 `test_smoke_engine.mjs` 均 `node --check` `ExitCode=0`
+  * 单元测试：`29/29 passed (0 failed)`（总耗时 `145.02 ms`；默认只读不落盘已校验；`TASK-001` 回归 `30/30 passed`）
+  * 满载 400 粒子压测（50 warmup + 1000 帧，`dtMs=16.67`，全程 `minActiveCount=400, minVisibleCount=400`）：
+    * `update()`：`P50 = 0.0405 ms`，`P95 = 0.0573 ms`（< 4.0 ms），`Max = 0.3261 ms`
+    * `update() + mock render()`：`P50 = 0.0492 ms`，`P95 = 0.0562 ms`（< 4.0 ms），`Max = 0.3978 ms`
+  * 规范与防泄露门禁（`check_repo_rules.mjs`）：`PASSED (0 issues, ExitCode=0)`，`Git Privacy: OK (noreply)`，`Frozen: 2/2 Locked`，`Open Patches: 0/3`
+* **证据与补丁核查**：`docs/evidence/TASK-002/report.json`；无 `[TEMP-PATCH]`；无 `runtime/` 临时残留；已更新 `AGENTS.md` 并归档至 `docs/tasks/archive/`。
 
 ## 7. 中断交接点（Handoff Checkpoint）
-* **当前状态**：`active` — 已获用户审阅批准并提交基线，按白名单开展 `smoke.js` 编码、单测与压测验证。
+* **当前状态**：`completed` — 全部门禁通过并生成证据报告，已收口归档；下一步起草并推进 `TASK-003`（`renderer.js`、`index.js`、`hosts/sandbox-demo/` 四背景调试台）及第一部分整包签收冻结。
