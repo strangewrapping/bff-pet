@@ -13,7 +13,7 @@ task_id: TASK-xxx
 * **所属阶段**：第一部分 / 第二部分 / 第三部分
 * **核心目标**：2~3 句话说明交付能力与解决的具体问题。
 * **前置依赖**：列出依赖的已完成模块、协议或数据路径。
-* **本机环境快照**：Win10 `1920x1080`；Node `v20.17.0`；Python `3.9.0`；PowerShell 5.1（**禁 `&&`，多命令用 `;`**）。
+* **本机环境快照**：Win10 `1920x1080`；Node `v20.17.0`；Python `3.9.0`；PowerShell 7（`pwsh` 7.7.1，支持 `&&` 与默认 UTF-8）。
 
 ## 2. 开发前开源调研结论（必填；豁免须说明理由）
 * **调研报告路径**：`docs/research/RES-xxx-<topic>.md`（若属 ≤ 5 行显性 Bug/纯文案豁免，注明原因）
@@ -34,10 +34,10 @@ task_id: TASK-xxx
 
 ## 5. 验收门禁与实测要求（必须用数据说话）
 * **测试夹具**：`tests/fixtures/...`
-* **必跑命令（PowerShell 5.1 兼容，给用户跑时首行按 `AGENTS.local.md` 替换为本机 `cd` 路径）**：
+* **必跑命令（PowerShell 7，给用户跑时首行按 `AGENTS.local.md` 替换为本机 `cd` 路径）**：
   ```powershell
   cd "<REPO_ROOT>"
-  node --check <changed_file>; node tests/unit/<test>.mjs; node tests/smoke/check_repo_rules.mjs
+  node --check <changed_file> && node tests/unit/<test>.mjs && node tests/smoke/check_repo_rules.mjs
   ```
 * **量化通过标准**：单测通过率 `100%`（注明用例总数）、性能 SLA（如 P95 耗时 / 粒子峰值）、ExitCode `= 0`。
 * **视觉/交互人工签收（如适用）**：说明固定背景快照路径及待用户确认项。

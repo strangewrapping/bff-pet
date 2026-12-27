@@ -3,7 +3,7 @@ tier: L1
 status: active
 max_lines: 180
 max_bytes: 7168
-last_verified: 2026-12-26
+last_verified: 2026-12-27
 ssot_scope: 多语言代码格式、跨语言协议命名、注释与工具检查规范
 ---
 
@@ -43,5 +43,5 @@ ssot_scope: 多语言代码格式、跨语言协议命名、注释与工具检�
 
 ## 5. 静态检查与本机脚本约束
 * JS/ESM 文件提交前必跑语法检查：`node --check <file>`；后续引入打包工具时配 ESLint / Prettier（Python 配 Ruff）。
-* 本机 Windows 默认 **PowerShell 5.1 不支持 `&&`**，命令串联统一用 `;` 并检查 `$LASTEXITCODE`；含空格路径始终双引号包裹。
+* 本机用户终端已升级至 **PowerShell 7（`pwsh` 7.7.1）**，支持 `&&` 链式短路与默认 UTF-8；若在兼容脚本或调用旧版 `powershell.exe` 5.1 的工具中串联命令，仍用 `;` 并检查 `$LASTEXITCODE`；含空格路径始终双引号包裹。
 * **用户可执行命令首行必带 `cd`**：凡提供给用户手动粘贴运行的冒烟、门禁或调试 PowerShell 命令，**第一行必须写入** `cd "<REPO_ROOT>"`（AI 输出时按不入库的 `AGENTS.local.md` 替换为本机实际路径），避免手动查找目录。
