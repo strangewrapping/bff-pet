@@ -1,0 +1,26 @@
+{
+  "taskId": "TASK-003",
+  "timestamp": "2026-12-27T06:18:14.488Z",
+  "nodeVersion": "v20.17.0",
+  "durationMs": 139.24,
+  "tests": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "failures": []
+  },
+  "benchmarks": {
+    "fullLoadUpdateAndRender": {
+      "warmupFrames": 50,
+      "sampledFrames": 500,
+      "dtMs": 16.67,
+      "minVisibleParticles": 400,
+      "minActiveLines": 3,
+      "p50Ms": 0.0881,
+      "p95Ms": 0.2965,
+      "maxMs": 1.1985,
+      "slaBudgetP95Ms": 4
+    }
+  },
+  "exitCode": 0
+}

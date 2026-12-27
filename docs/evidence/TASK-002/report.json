@@ -1,8 +1,8 @@
 {
   "taskId": "TASK-002",
-  "timestamp": "2026-12-27T03:38:23.940Z",
+  "timestamp": "2026-12-27T06:18:14.811Z",
   "nodeVersion": "v20.17.0",
-  "durationMs": 145.02,
+  "durationMs": 179,
   "tests": {
     "total": 29,
     "passed": 29,
@@ -16,9 +16,9 @@
       "dtMs": 16.67,
       "minActiveCount": 400,
       "minVisibleCount": 400,
-      "p50Ms": 0.0405,
-      "p95Ms": 0.0573,
-      "maxMs": 0.3261,
+      "p50Ms": 0.0478,
+      "p95Ms": 0.0572,
+      "maxMs": 1.5841,
       "slaBudgetP95Ms": 4
     },
     "updateAndRender": {
@@ -27,9 +27,9 @@
       "dtMs": 16.67,
       "minActiveCount": 400,
       "minVisibleCount": 400,
-      "p50Ms": 0.0492,
-      "p95Ms": 0.0562,
-      "maxMs": 0.3978,
+      "p50Ms": 0.0594,
+      "p95Ms": 0.0794,
+      "maxMs": 0.384,
       "slaBudgetP95Ms": 4
     }
   },

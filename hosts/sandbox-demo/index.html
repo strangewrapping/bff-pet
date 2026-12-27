@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BFF-Pet Text Engine · 四背景本地调试台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <aside class="controls">
+    <h1>@bff-pet/text-engine</h1>
+    <p class="subtitle">无框手写笔记排版 · 先上移再化烟 · 离线调试台</p>
+
+    <section class="group">
+      <div class="group-title">背景模式（四背景验收）</div>
+      <div class="btn-row" id="backdrop-buttons">
+        <button data-bg="white">纯白文档</button>
+        <button data-bg="black">纯黑终端</button>
+        <button data-bg="code" class="active">密集代码</button>
+        <button data-bg="wallpaper">花哨壁纸</button>
+        <button data-bg="quad">2×2 四背景同屏</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-title">三模样式文本</div>
+      <textarea id="styled-input">@#113100你好呀！@#0这是{c:3,s:1.2,a:bounce,v:1}手写笔记风{/}无框字幕~
+@#514100长词硬断行：@#0bff-pet.local/packages/text-engine/handwritten-smoke
+{c:2,s:1.15,a:shake,v:2}满行溢出{/}时第一行先上移一行，再化作{c:#e2e8f0,a:rainbow,v:2}宽松方块烟雾{/}飘散！</textarea>
+      <div class="btn-row">
+        <button id="btn-say">播放 (say)</button>
+        <button id="btn-stream">流式模拟</button>
+        <button id="btn-smoke-burst">满行起烟演示</button>
+        <button id="btn-preempt" class="danger">高优抢占 (P5)</button>
+        <button id="btn-flush">全部化烟</button>
+        <button id="btn-clear">清空</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-title">出厂预设模板</div>
+      <div class="btn-row" id="preset-buttons"></div>
+    </section>
+
+    <section class="group">
+      <div class="group-title">排版与烟雾参数</div>
+      <label class="slider-row">
+        <span>背景亮度</span>
+        <input id="sl-lum" type="range" min="0" max="1" step="0.02" value="0.22">
+        <span id="val-lum">0.22</span>
+      </label>
+      <label class="slider-row">
+        <span>最大行数</span>
+        <input id="sl-lines" type="range" min="2" max="5" step="1" value="3">
+        <span id="val-lines">3</span>
+      </label>
+      <label class="slider-row">
+        <span>基础字号</span>
+        <input id="sl-size" type="range" min="12" max="28" step="1" value="20">
+        <span id="val-size">20px</span>
+      </label>
+      <label class="slider-row">
+        <span>字间距</span>
+        <input id="sl-spacing" type="range" min="0" max="6" step="0.5" value="2">
+        <span id="val-spacing">2px</span>
+      </label>
+      <label class="slider-row">
+        <span>最大行宽</span>
+        <input id="sl-width" type="range" min="180" max="480" step="10" value="240">
+        <span id="val-width">240px</span>
+      </label>
+      <label class="slider-row">
+        <span>采样步长</span>
+        <input id="sl-step" type="range" min="2" max="8" step="1" value="5">
+        <span id="val-step">5px</span>
+      </label>
+      <label class="slider-row">
+        <span>烟雾密度</span>
+        <input id="sl-density" type="range" min="0.15" max="0.60" step="0.05" value="0.20">
+        <span id="val-density">0.20</span>
+      </label>
+      <label class="slider-row">
+        <span>颗粒倍率</span>
+        <input id="sl-scale" type="range" min="0.5" max="1.6" step="0.1" value="1.2">
+        <span id="val-scale">1.2x</span>
+      </label>
+      <label class="slider-row">
+        <span>基线起伏</span>
+        <input id="sl-jitter-y" type="range" min="0" max="4" step="0.1" value="0.7">
+        <span id="val-jitter-y">0.7px</span>
+      </label>
+      <label class="slider-row">
+        <span>字形倾角</span>
+        <input id="sl-tilt" type="range" min="0" max="6" step="0.1" value="5.0">
+        <span id="val-tilt">5.0°</span>
+      </label>
+    </section>
+  </aside>
+
+  <main class="stage-wrap">
+    <div class="hud">
+      <span>FPS: <strong id="hud-fps">60</strong></span>
+      <span>行数: <strong id="hud-lines">0</strong></span>
+      <span>活跃粒子: <strong id="hud-active">0</strong></span>
+      <span>显影粒子: <strong id="hud-visible">0</strong></span>
+      <span>峰值粒子: <strong id="hud-peak">0</strong></span>
+      <span>暗晕 Alpha: <strong id="hud-halo">0.216</strong></span>
+      <span>状态: <strong id="hud-busy">idle</strong></span>
+    </div>
+
+    <div class="stage-container">
+      <div id="stage-single" class="stage-single">
+        <canvas id="bg-single" class="backdrop-canvas"></canvas>
+        <canvas id="fg-single" class="overlay-canvas"></canvas>
+      </div>
+
+      <div id="stage-quad" class="stage-quad hidden">
+        <div class="quad-cell" data-quad="white">
+          <div class="quad-label">纯白文档 (lum=1.00, halo=0.45)</div>
+          <canvas class="backdrop-canvas"></canvas>
+          <canvas class="overlay-canvas"></canvas>
+        </div>
+        <div class="quad-cell" data-quad="black">
+          <div class="quad-label">纯黑终端 (lum=0.00, halo=0.15)</div>
+          <canvas class="backdrop-canvas"></canvas>
+          <canvas class="overlay-canvas"></canvas>
+        </div>
+        <div class="quad-cell" data-quad="code">
+          <div class="quad-label">密集代码 (lum=0.22, halo=0.22)</div>
+          <canvas class="backdrop-canvas"></canvas>
+          <canvas class="overlay-canvas"></canvas>
+        </div>
+        <div class="quad-cell" data-quad="wallpaper">
+          <div class="quad-label">花哨壁纸 (lum=0.68, halo=0.35)</div>
+          <canvas class="backdrop-canvas"></canvas>
+          <canvas class="overlay-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

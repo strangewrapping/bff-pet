@@ -10,8 +10,8 @@ last_verified: 2026-12-27
 
 ## 1. 定位、进度与环境快照
 * **定位**：`<REPO_ROOT>`（本机实际路径见不入库的 `AGENTS.local.md`），《Celeste》像素风鲸鱼娘动态桌宠（微内核，支持独立桌面与客户端嵌入，插件按需部署）。
-* **推进顺序**：① `packages/text-engine/`（当前优先）→ ② 动作与多帧步态 → ③ 跟随、碰撞与双宿主。
-* **当前状态**：第一部分 `TASK-001`（`parser.js` + `presets.js`，30/30 单测、10k P95 ~7.1ms）与 `TASK-002`（`smoke.js`，29/29 单测、400 满载 P95 0.056ms）已验收归档；`CORE-ASSET-01/02` 已冻结；下一步起草并推进 `TASK-003`（抗背景渲染器 `renderer.js`、SDK `index.js` 与四背景调试台）。
+* **推进顺序**：① `packages/text-engine/`（已完成待冻结）→ ② 动作与多帧步态（下一阶段）→ ③ 跟随、碰撞与双宿主。
+* **当前状态**：第一部分全套已验收归档——`TASK-001`（`parser.js`/`presets.js`，30/30）、`TASK-002`（`smoke.js`，29/29，400 满载 P95 0.079ms）、`TASK-003`（`layout.js`/`renderer.js`/`index.js` + `hosts/sandbox-demo/`，34/34，3行+400粒子 P95 0.297ms，用户已视觉签收）；`CORE-ASSET-01/02` 已冻结；下一步确认冻结 `@bff-pet/text-engine` 并启动第二部分（动作与多帧步态）开源调研与立项。
 * **运行环境**：Win10 `1920x1080`；Node `v20.17.0`；Python `3.9.0`（缺 `PyQt6` QtCore DLL）；Git `2.56.0`；**PowerShell 7.7.1（`pwsh`，支持 `&&` 与默认 UTF-8；给用户跑的命令首行必加 `cd "<本地仓库路径>"`，见 `AGENTS.local.md`）**。
 
 ## 2. 六条绝对红线
