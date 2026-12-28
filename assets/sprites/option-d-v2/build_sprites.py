@@ -1,4 +1,4 @@
-"""Deterministic Option D v2 (26-frame) sprite sheet builder for BFF-Pet.
+"""Deterministic Option D v2 (30-frame) sprite sheet builder for BFF-Pet.
 
 Reads frozen CORE-ASSET-01 (manifest.json) and CORE-ASSET-02
 (whale_maid_sheet.png) slices for the 11 unchanged base poses, decodes 12
@@ -38,7 +38,7 @@ CLIPS_SPEC: Dict[str, Dict[str, object]] = {
     "walk": {
         "frames": ["walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5"],
         "loop": True,
-        "durationMs": 105,
+        "durationMs": 155,
     },
     "jump": {"frames": ["jump"], "loop": False, "durationMs": 240},
     "fall": {"frames": ["fall_mid"], "loop": True, "durationMs": 180},
@@ -51,6 +51,8 @@ CLIPS_SPEC: Dict[str, Dict[str, object]] = {
     "drag": {"frames": ["drag_0", "drag_1"], "loop": True, "durationMs": 160},
     "happy": {"frames": ["happy"], "loop": False, "durationMs": 650},
     "wall_cling": {"frames": ["wall_cling_0", "wall_cling_1"], "loop": True, "durationMs": 420},
+    "wall_enter": {"frames": ["wall_enter"], "loop": False, "durationMs": 240},
+    "wall_peek": {"frames": ["wall_peek_0", "wall_peek_1", "wall_peek_0", "wall_peek_shy"], "loop": True, "durationMs": 540},
     "floor_loaf": {"frames": ["floor_loaf_0", "floor_loaf_1"], "loop": True, "durationMs": 540},
     "cover_eyes": {"frames": ["cover_eyes_0", "cover_eyes_1"], "loop": True, "durationMs": 400},
 }
@@ -460,9 +462,94 @@ def build_extended_poses(slices: Dict[str, Image.Image], fw: int, fh: int) -> Di
     fall_high = place_on_canvas(decode_base_sprite("fall_high"), fw, fh, px=3, py=2)
     land_squash = place_on_canvas(decode_base_sprite("land_squash"), fw, fh, px=1, py=6)
 
-    # wall_cling_0/1: right contact edge pinned strictly to maxX == 31; breathing split at y=24
+    # wall_cling_0/1: hands + both bent legs/shoes firmly pressed on right wall x=31
     wall_cling_0 = place_on_canvas(decode_base_sprite("wall_cling"), fw, fh, px=10, py=1)
-    wall_cling_1 = make_breathe_frame(wall_cling_0, split_y=24)
+    wc_clear = {
+        (x, y): TRANSPARENT
+        for y in range(22, 33)
+        for x in range(25, 32)
+        if not (x == 25 and y <= 24)
+    }
+    wc_clear[(24, 28)] = TRANSPARENT
+    wc_clear[(24, 29)] = TRANSPARENT
+    apply_pixel_edits(wall_cling_0, wc_clear)
+    wc_out: RGBA = (44, 43, 73, 255)
+    wc_shoe: RGBA = (55, 53, 86, 255)
+    wc_skirt: RGBA = (72, 72, 108, 255)
+    wc_sk_l: RGBA = (254, 219, 175, 255)
+    wc_sk_m: RGBA = (252, 221, 178, 255)
+    wc_sk_s: RGBA = (240, 174, 155, 255)
+    apply_pixel_edits(wall_cling_0, {
+        (26, 21): wc_out, (27, 21): wc_out, (28, 21): wc_out,
+        (26, 22): wc_sk_m, (27, 22): wc_sk_l, (28, 22): wc_sk_l, (29, 22): wc_out,
+        (26, 23): wc_sk_s, (27, 23): wc_sk_l, (28, 23): wc_sk_l, (29, 23): wc_sk_m, (30, 23): wc_out,
+        (26, 24): wc_out, (27, 24): wc_sk_s, (28, 24): wc_sk_m, (29, 24): wc_sk_l, (30, 24): wc_out, (31, 24): wc_out,
+        (25, 25): wc_out, (26, 25): wc_skirt, (27, 25): wc_out, (28, 25): wc_sk_s, (29, 25): wc_shoe, (30, 25): wc_shoe, (31, 25): wc_out,
+        (25, 26): wc_sk_s, (26, 26): wc_sk_m, (27, 26): wc_out, (28, 26): wc_out, (29, 26): wc_out, (30, 26): wc_out, (31, 26): wc_out,
+        (24, 27): wc_out, (25, 27): wc_out, (26, 27): wc_sk_s, (27, 27): wc_sk_m, (28, 27): wc_out,
+        (26, 28): wc_out, (27, 28): wc_sk_s, (28, 28): wc_sk_m, (29, 28): wc_out,
+        (27, 29): wc_out, (28, 29): wc_shoe, (29, 29): wc_shoe, (30, 29): wc_shoe, (31, 29): wc_out,
+        (28, 30): wc_out, (29, 30): wc_shoe, (30, 30): wc_shoe, (31, 30): wc_out,
+        (29, 31): wc_out, (30, 31): wc_out, (31, 31): wc_out,
+    })
+    wall_cling_1 = make_breathe_frame(wall_cling_0, split_y=23)
+
+    # wall_enter & wall_peek_*: composed directly from frozen Option D head + gripping hands flush at x=31
+    p_out: RGBA = (44, 43, 73, 255)
+    p_white: RGBA = (254, 254, 254, 255)
+    p_cuff: RGBA = (203, 210, 222, 255)
+    p_sk_l: RGBA = (254, 219, 175, 255)
+    p_sk_m: RGBA = (252, 221, 178, 255)
+    p_sk_s: RGBA = (240, 174, 155, 255)
+
+    def make_wall_enter(src_idle: Image.Image) -> Image.Image:
+        out = Image.new("RGBA", (fw, fh), TRANSPARENT)
+        opx, spx = out.load(), src_idle.load()
+        for y in range(fh):
+            for x in range(fw):
+                sx = x - 10
+                if 0 <= sx < fw and x <= 31 and spx[sx, y][3] > 0:
+                    opx[x, y] = spx[sx, y]
+        return out
+
+    def make_wall_peek(head_src: Image.Image, shift_x: int, shift_y: int, upper_hand: bool = True) -> Image.Image:
+        flipped = head_src.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        out = Image.new("RGBA", (fw, fh), TRANSPARENT)
+        opx, spx = out.load(), flipped.load()
+        for y in range(5, 21):
+            for x in range(fw):
+                if (y == 20 and x < 19) or (y == 19 and x < 14):
+                    continue
+                pv = spx[x, y]
+                if pv[3] > 0:
+                    dx, dy = x + shift_x, y + shift_y
+                    if 0 <= dx <= 31 and 0 <= dy < fh:
+                        opx[dx, dy] = pv
+        for dx in range(16, 32):
+            by = 19 + shift_y
+            if opx[dx, by][3] > 0 and opx[dx, by + 1][3] == 0:
+                opx[dx, by + 1] = p_out
+        dy0 = shift_y - 3
+        hands: Dict[Tuple[int, int], RGBA] = {
+            (28, 20 + dy0): p_out, (29, 20 + dy0): p_out, (30, 20 + dy0): p_out, (31, 20 + dy0): p_out,
+            (27, 21 + dy0): p_out, (28, 21 + dy0): p_sk_l, (29, 21 + dy0): p_sk_m, (30, 21 + dy0): p_white, (31, 21 + dy0): p_out,
+            (27, 22 + dy0): p_out, (28, 22 + dy0): p_sk_m, (29, 22 + dy0): p_sk_s, (30, 22 + dy0): p_cuff, (31, 22 + dy0): p_out,
+            (28, 23 + dy0): p_out, (29, 23 + dy0): p_out, (30, 23 + dy0): p_out, (31, 23 + dy0): p_out,
+        }
+        if upper_hand:
+            hands.update({
+                (29, 8 + dy0): p_out, (30, 8 + dy0): p_out, (31, 8 + dy0): p_out,
+                (28, 9 + dy0): p_out, (29, 9 + dy0): p_sk_l, (30, 9 + dy0): p_sk_m, (31, 9 + dy0): p_out,
+                (28, 10 + dy0): p_out, (29, 10 + dy0): p_sk_m, (30, 10 + dy0): p_white, (31, 10 + dy0): p_out,
+                (29, 11 + dy0): p_out, (30, 11 + dy0): p_out, (31, 11 + dy0): p_out,
+            })
+        apply_pixel_edits(out, hands)
+        return out
+
+    wall_enter = make_wall_enter(slices["idle"])
+    wall_peek_0 = make_wall_peek(slices["idle"], shift_x=8, shift_y=3, upper_hand=True)
+    wall_peek_1 = make_wall_peek(slices["happy"], shift_x=8, shift_y=4, upper_hand=True)
+    wall_peek_shy = make_wall_peek(slices["idle"], shift_x=13, shift_y=3, upper_hand=False)
 
     # floor_loaf_0/1: low cozy cat-loaf grounded at y=31 (headTopY 13/14 >= idle+4)
     floor_loaf_0 = place_on_canvas(decode_base_sprite("floor_loaf"), fw, fh, px=2, py=13)
@@ -498,6 +585,10 @@ def build_extended_poses(slices: Dict[str, Image.Image], fw: int, fh: int) -> Di
         "land_squash": land_squash,
         "wall_cling_0": wall_cling_0,
         "wall_cling_1": wall_cling_1,
+        "wall_enter": wall_enter,
+        "wall_peek_0": wall_peek_0,
+        "wall_peek_1": wall_peek_1,
+        "wall_peek_shy": wall_peek_shy,
         "floor_loaf_0": floor_loaf_0,
         "floor_loaf_1": floor_loaf_1,
         "cover_eyes_0": cover_eyes_0,
@@ -571,6 +662,8 @@ def build_all() -> None:
         ("drag_0", slices["drag_0"].copy()), ("drag_1", slices["drag_1"].copy()),
         ("happy", slices["happy"].copy()),
         ("wall_cling_0", ext["wall_cling_0"]), ("wall_cling_1", ext["wall_cling_1"]),
+        ("wall_enter", ext["wall_enter"]), ("wall_peek_0", ext["wall_peek_0"]),
+        ("wall_peek_1", ext["wall_peek_1"]), ("wall_peek_shy", ext["wall_peek_shy"]),
         ("floor_loaf_0", ext["floor_loaf_0"]), ("floor_loaf_1", ext["floor_loaf_1"]),
         ("cover_eyes_0", ext["cover_eyes_0"]), ("cover_eyes_1", ext["cover_eyes_1"]),
     ]
@@ -592,7 +685,7 @@ def build_all() -> None:
     sheet.save(OUT_SHEET_PATH, format="PNG", optimize=True)
     manifest = {
         "name": "whale_maid_celeste_option_d_v2",
-        "version": "2.2-extracted-26f",
+        "version": "2.3-extracted-30f",
         "frame_width": fw, "frame_height": fh,
         "anchor_x": anchor_x, "anchor_y": anchor_y, "recommended_scale": rec_scale,
         "clips": CLIPS_SPEC,
@@ -606,7 +699,7 @@ def build_all() -> None:
     key_poses = [
         "walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5",
         "fall_low", "fall_mid", "fall_high", "land_squash", "wall_cling_0", "wall_cling_1",
-        "floor_loaf_0", "floor_loaf_1", "cover_eyes_0", "cover_eyes_1", "idle", "happy",
+        "wall_enter", "wall_peek_0", "wall_peek_1", "wall_peek_shy", "floor_loaf_0", "cover_eyes_0",
     ]
     render_preview_grid([(p, lookup[p]) for p in key_poses], 6, 6, EVIDENCE_DIR / "key_poses_compare_6x.png")
     print(f"Built {len(ordered)} frames ({sheet.width}x{sheet.height}) -> {OUT_DIR}")

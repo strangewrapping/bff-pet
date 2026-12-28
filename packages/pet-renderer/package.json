@@ -7,6 +7,8 @@
     ".": "./index.js",
     "./atlas": "./atlas.js",
     "./state-machine": "./state-machine.js",
-    "./renderer": "./renderer.js"
+    "./renderer": "./renderer.js",
+    "./physics": "./physics.js",
+    "./interaction": "./interaction.js"
   }
 }

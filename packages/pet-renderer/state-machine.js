@@ -1,7 +1,7 @@
 /**
  * @bff-pet/pet-renderer deterministic animation state machine with privacy cover_eyes priority.
  * Pure ESM, zero external dependencies, zero Node IO, zero DOM hard bindings.
- * Handles natural-sorted multi-frame clips, safe missing-frame fallbacks, and 300ms exit debounce.
+ * Table-driven 17-state registry supporting wall_enter/wall_peek and safe 15-frame fallback chains.
  */
 
 import { DEFAULT_FRAME_DURATION_MS, assertFinite, isPlainObject } from "./atlas.js";
@@ -9,46 +9,39 @@ import { DEFAULT_FRAME_DURATION_MS, assertFinite, isPlainObject } from "./atlas.
 export const MAX_DT_MS = 100;
 export const PRIVACY_EXIT_DEBOUNCE_MS = 300;
 
-export const PET_STATES = Object.freeze({
-  IDLE: "idle",
-  WALK: "walk",
-  JUMP: "jump",
-  FALL: "fall",
-  DASH: "dash",
-  SLEEP: "sleep",
-  DRAG: "drag",
-  HAPPY: "happy",
-  COVER_EYES: "cover_eyes"
-});
-
-export const STATE_PRIORITIES = Object.freeze({
-  cover_eyes: 100,
-  drag: 80,
-  fall: 60,
-  jump: 60,
-  dash: 60,
-  happy: 40,
-  walk: 20,
-  sleep: 15,
-  idle: 10
-});
-
-const DEFAULT_CLIP_META = Object.freeze({
-  idle: Object.freeze({ loop: true, durationMs: 520, nextState: "idle" }),
-  walk: Object.freeze({ loop: true, durationMs: 140, nextState: "walk" }),
-  jump: Object.freeze({ loop: false, durationMs: 240, nextState: "idle" }),
-  fall: Object.freeze({ loop: true, durationMs: 180, nextState: "fall" }),
-  dash: Object.freeze({ loop: false, durationMs: 180, nextState: "idle" }),
-  sleep: Object.freeze({ loop: true, durationMs: 680, nextState: "sleep" }),
-  drag: Object.freeze({ loop: true, durationMs: 160, nextState: "drag" }),
-  happy: Object.freeze({ loop: false, durationMs: 650, nextState: "idle" }),
-  cover_eyes: Object.freeze({ loop: true, durationMs: 400, nextState: "cover_eyes" })
-});
-
-const PERSISTENT_STATES = new Set(["idle", "walk", "sleep"]);
 const BLINK_MIN_INTERVAL_MS = 2400;
 const BLINK_MAX_INTERVAL_MS = 5200;
 const BLINK_DURATION_MS = 140;
+
+const STATE_DEFS = Object.freeze({
+  idle:       Object.freeze({ key: "IDLE",       priority: 10,  loop: true,  durationMs: 520, next: "idle",       fb: Object.freeze(["idle"]) }),
+  walk:       Object.freeze({ key: "WALK",       priority: 20,  loop: true,  durationMs: 140, next: "walk",       fb: Object.freeze(["walk", "idle"]) }),
+  jump:       Object.freeze({ key: "JUMP",       priority: 60,  loop: false, durationMs: 240, next: "idle",       fb: Object.freeze(["jump", "idle"]) }),
+  fall:       Object.freeze({ key: "FALL",       priority: 60,  loop: true,  durationMs: 180, next: "fall",       fb: Object.freeze(["fall", "fall_mid", "idle"]) }),
+  fall_low:   Object.freeze({ key: "FALL_LOW",   priority: 60,  loop: true,  durationMs: 180, next: "fall_low",   fb: Object.freeze(["fall_low", "fall", "idle"]) }),
+  fall_mid:   Object.freeze({ key: "FALL_MID",   priority: 60,  loop: true,  durationMs: 180, next: "fall_mid",   fb: Object.freeze(["fall_mid", "fall", "idle"]) }),
+  fall_high:  Object.freeze({ key: "FALL_HIGH",  priority: 62,  loop: true,  durationMs: 140, next: "fall_high",  fb: Object.freeze(["fall_high", "fall", "idle"]) }),
+  land:       Object.freeze({ key: "LAND",       priority: 50,  loop: false, durationMs: 140, next: "idle",       fb: Object.freeze(["land", "land_squash", "idle"]) }),
+  dash:       Object.freeze({ key: "DASH",       priority: 60,  loop: false, durationMs: 180, next: "idle",       fb: Object.freeze(["dash", "idle"]) }),
+  sleep:      Object.freeze({ key: "SLEEP",      priority: 15,  loop: true,  durationMs: 680, next: "sleep",      fb: Object.freeze(["sleep", "idle"]) }),
+  floor_loaf: Object.freeze({ key: "FLOOR_LOAF", priority: 15,  loop: true,  durationMs: 620, next: "floor_loaf", fb: Object.freeze(["floor_loaf", "sleep_0", "sleep", "idle"]) }),
+  drag:       Object.freeze({ key: "DRAG",       priority: 80,  loop: true,  durationMs: 160, next: "drag",       fb: Object.freeze(["drag", "idle"]) }),
+  wall_cling: Object.freeze({ key: "WALL_CLING", priority: 70,  loop: true,  durationMs: 420, next: "wall_cling", fb: Object.freeze(["wall_cling", "idle"]) }),
+  wall_enter: Object.freeze({ key: "WALL_ENTER", priority: 70,  loop: false, durationMs: 240, next: "wall_peek",  fb: Object.freeze(["wall_enter", "wall_cling_0", "wall_cling", "idle"]) }),
+  wall_peek:  Object.freeze({ key: "WALL_PEEK",  priority: 70,  loop: true,  durationMs: 520, next: "wall_peek",  fb: Object.freeze(["wall_peek", "wall_cling_0", "wall_cling", "idle"]) }),
+  happy:      Object.freeze({ key: "HAPPY",      priority: 40,  loop: false, durationMs: 650, next: "idle",       fb: Object.freeze(["happy", "idle"]) }),
+  cover_eyes: Object.freeze({ key: "COVER_EYES", priority: 100, loop: true,  durationMs: 400, next: "cover_eyes", fb: Object.freeze(["cover_eyes", "sleep_0", "sleep", "idle"]) })
+});
+
+export const PET_STATES = Object.freeze(
+  Object.fromEntries(Object.entries(STATE_DEFS).map(([state, def]) => [def.key, state]))
+);
+
+export const STATE_PRIORITIES = Object.freeze(
+  Object.fromEntries(Object.entries(STATE_DEFS).map(([state, def]) => [state, def.priority]))
+);
+
+const PERSISTENT_STATES = new Set(["idle", "walk", "sleep", "floor_loaf"]);
 
 function collectNumberedPoses(atlas, prefix) {
   const re = new RegExp(`^${prefix}_(\\d+)$`);
@@ -56,7 +49,7 @@ function collectNumberedPoses(atlas, prefix) {
   for (let i = 0; i < atlas.frames.length; i++) {
     const pose = atlas.frames[i].pose;
     const m = pose.match(re);
-    if (m) matches.push({ num: Number(m[1]), pose, index: atlas.frames[i].index });
+    if (m) matches.push({ num: Number(m[1]), pose });
   }
   matches.sort((a, b) => a.num - b.num);
   return matches.map((item) => item.pose);
@@ -73,19 +66,19 @@ function autoPoseListForState(atlas, state) {
 }
 
 function buildClipFromPoses(atlas, state, poses, fallbackUsed, override) {
-  const meta = DEFAULT_CLIP_META[state];
-  const baseDur = override?.durationMs ?? meta.durationMs ?? DEFAULT_FRAME_DURATION_MS;
-  const loop = override?.loop !== null && override?.loop !== undefined ? override.loop : meta.loop;
+  const def = STATE_DEFS[state];
+  const baseDur = override?.durationMs ?? def.durationMs ?? DEFAULT_FRAME_DURATION_MS;
+  const loop = override?.loop !== null && override?.loop !== undefined ? override.loop : def.loop;
   const frames = poses.map((pose) => {
     const index = atlas.poseToIndex[pose];
     const frameObj = atlas.indexToFrame[index];
     return Object.freeze({ pose, index, durationMs: frameObj.durationMs ?? baseDur });
   });
-  return Object.freeze({ state, frames: Object.freeze(frames), loop, nextState: meta.nextState, fallbackUsed });
+  return Object.freeze({ state, frames: Object.freeze(frames), loop, nextState: def.next, fallbackUsed });
 }
 
 function resolveFallbackPose(atlas, state) {
-  const chain = state === "cover_eyes" ? ["cover_eyes", "sleep_0", "sleep", "idle"] : [state, "idle"];
+  const chain = STATE_DEFS[state].fb;
   for (let i = 0; i < chain.length; i++) {
     if (atlas.poseToIndex[chain[i]] !== undefined) return chain[i];
   }
@@ -94,7 +87,7 @@ function resolveFallbackPose(atlas, state) {
 
 function buildClipMap(atlas) {
   const map = {};
-  for (const state of Object.keys(STATE_PRIORITIES)) {
+  for (const state of Object.keys(STATE_DEFS)) {
     const custom = atlas.clips?.[state];
     const customPoses = custom ? custom.frames.filter((p) => atlas.poseToIndex[p] !== undefined) : [];
     if (customPoses.length > 0) {
@@ -113,7 +106,7 @@ function buildClipMap(atlas) {
 
 function assertValidState(state) {
   if (typeof state !== "string") throw new TypeError("state must be a string");
-  if (STATE_PRIORITIES[state] === undefined) throw new RangeError(`unsupported pet state: ${state}`);
+  if (STATE_DEFS[state] === undefined) throw new RangeError(`unsupported pet state: ${state}`);
 }
 
 function assertValidFacing(facing) {
@@ -121,9 +114,8 @@ function assertValidFacing(facing) {
   if (facing !== "right" && facing !== "left") throw new RangeError("facing must be 'right' or 'left'");
 }
 
-function nextBlinkDelay(st) {
-  return st.blinkMinMs + st.rng() * (st.blinkMaxMs - st.blinkMinMs);
-}
+const nextBlinkDelay = (st) => st.blinkMinMs + st.rng() * (st.blinkMaxMs - st.blinkMinMs);
+const isPrivacyLocked = (st) => st.privacyActive || st.privacyExitingMs > 0;
 
 function enterState(st, nextState, requestedState = nextState) {
   st.currentState = nextState;
@@ -132,10 +124,6 @@ function enterState(st, nextState, requestedState = nextState) {
   st.frameElapsedMs = 0;
   st.blinkRemainingMs = 0;
   if (nextState === "idle") st.blinkCountdownMs = nextBlinkDelay(st);
-}
-
-function isPrivacyLocked(st) {
-  return st.privacyActive || st.privacyExitingMs > 0;
 }
 
 function applyPrivacyShield(st, active, reason) {
@@ -270,7 +258,7 @@ function dispatchMachineEvent(st, event) {
 }
 
 /**
- * Create a deterministic pet animation state machine with cover_eyes priority and fallback.
+ * Create a deterministic pet animation state machine with 15 states, cover_eyes priority, and fallback.
  * @param {Readonly<object>} atlas Parsed SpriteAtlas
  * @param {object} [options]
  * @returns {Readonly<object>}

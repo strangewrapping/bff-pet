@@ -120,14 +120,14 @@ const v2AtlasScanned = scanSpriteSheetMetrics(V2_SHEET, v2AtlasBase);
 const poseIndex = v2AtlasScanned.poseToIndex;
 const frameSliceByPose = (pose) => sliceFrame(V2_SHEET, poseIndex[pose], 36, 34);
 
-runTest("01_manifest_dimensions_26_frames_and_sheet_size_936x34", () => {
+runTest("01_manifest_dimensions_30_frames_and_sheet_size_1080x34", () => {
   assert.equal(v2AtlasBase.frameWidth, 36);
   assert.equal(v2AtlasBase.frameHeight, 34);
   assert.equal(v2AtlasBase.anchorX, 20);
   assert.equal(v2AtlasBase.anchorY, 31);
   assert.equal(v2AtlasBase.recommendedScale, 6);
-  assert.equal(v2AtlasBase.frames.length, 26);
-  assert.equal(V2_SHEET.width, 936);
+  assert.equal(v2AtlasBase.frames.length, 30);
+  assert.equal(V2_SHEET.width, 1080);
   assert.equal(V2_SHEET.height, 34);
 });
 
@@ -192,12 +192,13 @@ runTest("05_all_11_reused_base_poses_have_zero_pixel_diff_against_frozen_sheet",
   }
 });
 
-runTest("06_manifest_all_15_clips_keys_and_strict_camelCase_nested_fields", () => {
+runTest("06_manifest_all_17_clips_keys_and_strict_camelCase_nested_fields", () => {
   const expectedKeys = [
     "idle", "walk", "jump", "fall", "fall_low", "fall_mid", "fall_high",
-    "land", "dash", "sleep", "drag", "happy", "wall_cling", "floor_loaf", "cover_eyes"
+    "land", "dash", "sleep", "drag", "happy", "wall_cling", "wall_enter",
+    "wall_peek", "floor_loaf", "cover_eyes"
   ];
-  assert.equal(expectedKeys.length, 15);
+  assert.equal(expectedKeys.length, 17);
   assert.deepEqual(Object.keys(V2_MANIFEST.clips).sort(), [...expectedKeys].sort());
   for (const key of expectedKeys) {
     const clip = V2_MANIFEST.clips[key];
@@ -248,11 +249,24 @@ runTest("10_land_squash_compresses_headTopY_by_1_to_2px_vs_idle", () => {
   assert.ok(delta >= 1 && delta <= 2, `land_squash compression delta=${delta} expected in [1, 2]`);
 });
 
-runTest("11_wall_cling_0_and_1_share_exact_right_wall_edge_maxX", () => {
-  const b0 = v2AtlasScanned.frameMetrics[poseIndex.wall_cling_0].contentBounds;
-  const b1 = v2AtlasScanned.frameMetrics[poseIndex.wall_cling_1].contentBounds;
-  assert.equal(b0.maxX, b1.maxX, `wall_cling_0 maxX=${b0.maxX} != wall_cling_1 maxX=${b1.maxX}`);
-  assert.ok(b0.maxX >= 30, `wall_cling should cling tightly toward right wall, got maxX=${b0.maxX}`);
+runTest("11_wall_cling_and_wall_peek_frames_share_exact_right_wall_edge_maxX_and_leg_contact", () => {
+  for (const pose of ["wall_cling_0", "wall_cling_1", "wall_enter", "wall_peek_0", "wall_peek_1", "wall_peek_shy"]) {
+    const b = v2AtlasScanned.frameMetrics[poseIndex[pose]].contentBounds;
+    assert.equal(b.maxX, 31, `${pose} must align flush to right wall x=31, got ${b.maxX}`);
+  }
+  // Verify wall_cling_0 has both upper hand (y<=18) AND lower leg/shoe (y>=24) touching right wall x=31
+  const wc0 = frameSliceByPose("wall_cling_0");
+  let upperWallPx = 0;
+  let lowerLegWallPx = 0;
+  for (let y = 0; y < 34; y++) {
+    const alpha = wc0[(y * 36 + 31) * 4 + 3];
+    if (alpha >= 16) {
+      if (y <= 18) upperWallPx++;
+      if (y >= 24) lowerLegWallPx++;
+    }
+  }
+  assert.ok(upperWallPx >= 3, `wall_cling_0 hands should press wall x=31, got ${upperWallPx}`);
+  assert.ok(lowerLegWallPx >= 4, `wall_cling_0 legs/shoes should press wall x=31, got ${lowerLegWallPx}`);
 });
 
 runTest("12_walk_6_frame_cycle_all_adjacent_and_half_cycle_pairs_distinct", () => {
@@ -369,7 +383,7 @@ const report = {
     sheetSize: `${V2_SHEET.width}x${V2_SHEET.height}`,
     clipsCount: Object.keys(V2_MANIFEST.clips).length,
     reusedFrozenCount: 11,
-    newPosesCount: 15
+    newPosesCount: V2_MANIFEST.frames.length - 11
   },
   exitCode
 };

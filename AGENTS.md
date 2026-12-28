@@ -3,7 +3,7 @@ tier: L0
 status: active
 max_lines: 90
 max_bytes: 3584
-last_verified: 2026-12-27
+last_verified: 2026-12-28
 ---
 
 # BFF-Pet 项目总索引（AI 入口必读）
@@ -11,7 +11,7 @@ last_verified: 2026-12-27
 ## 1. 定位、进度与环境快照
 * **定位**：`<REPO_ROOT>`（本机实际路径见不入库的 `AGENTS.local.md`），《Celeste》像素风鲸鱼娘动态桌宠（微内核，支持独立桌面与客户端嵌入，插件按需部署）。
 * **推进顺序**：① `packages/text-engine/`（已冻结 `milestone-p1-v1.0`）→ ② 动作与多帧步态（`TASK-004`/`005`/`006`）→ ③ 跟随、碰撞与双宿主。
-* **当前状态**：第一部分已冻结（`CORE-ASSET-01/02`、`CORE-TEXT-01..06`，`milestone-p1-v1.0`，`93/93` 单测）；第二部分已完成 `RES-002`、`TASK-004`（`packages/pet-renderer/` 4 模块，`32/32` 单测，P95 `0.0049ms`）与 `TASK-005`（`assets/sprites/option-d-v2/` 26 帧扩展精灵集，`20/20` 单测，全仓 `145/145`，已归档）；下一步起草 `TASK-006`（物理提拉/分部位点击/互动调试台）。
+* **当前状态**：第一部分已冻结（`CORE-ASSET-01/02`、`CORE-TEXT-01..06`，`milestone-p1-v1.0`，`93/93`）；第二部分已完成归档（`RES-002`、`TASK-004` `32/32`、`TASK-005` `20/20`、`TASK-006` `39/39`，30 帧 `option-d-v2` 与 `hosts/pet-sandbox/`，全仓 **`184/184`**；参考档案 `REF-001`）；待确认是否冻结第二部分（`milestone-p2-v1.0`）并启动第三部分调研 `RES-003` 与 `TASK-007`。
 * **运行环境**：Win10 `1920x1080`；Node `v20.17.0`；Python `3.9.0`（缺 `PyQt6` QtCore DLL）；Git `2.56.0`；**PowerShell 7.7.1（`pwsh`，支持 `&&` 与默认 UTF-8；给用户跑的命令首行必加 `cd "<本地仓库路径>"`，见 `AGENTS.local.md`）**。
 
 ## 2. 六条绝对红线

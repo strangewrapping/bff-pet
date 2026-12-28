@@ -1,8 +1,8 @@
 {
   "taskId": "TASK-005",
-  "timestamp": "2026-12-27T10:39:13.171Z",
+  "timestamp": "2026-12-27T12:34:27.937Z",
   "nodeVersion": "v20.17.0",
-  "durationMs": 72.92,
+  "durationMs": 92.05,
   "tests": {
     "total": 20,
     "passed": 20,
@@ -10,11 +10,11 @@
     "failures": []
   },
   "assets": {
-    "frameCount": 26,
-    "sheetSize": "936x34",
-    "clipsCount": 15,
+    "frameCount": 30,
+    "sheetSize": "1080x34",
+    "clipsCount": 17,
     "reusedFrozenCount": 11,
-    "newPosesCount": 15
+    "newPosesCount": 19
   },
   "exitCode": 0
 }

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFF-Pet · 第二部分动作与物理互动调试台</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>BFF-Pet 物理与分部位互动调试台</h1>
+        <span class="badge" id="atlas-badge">加载中...</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-accent" id="btn-atlas-v2">26 帧 Option D v2</button>
+        <button type="button" class="btn" id="btn-atlas-v1">15 帧冻结原版（验回退）</button>
+        <button type="button" class="btn" id="btn-bg-cycle">背景：深空暗板</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-panel">
+        <div class="stage-wrap bg-dark" id="stage-wrap">
+          <canvas id="pet-stage" aria-label="BFF-Pet 互动舞台"></canvas>
+          <div class="stage-hint">左键短按：摸头(happy) / 戳身(jump) / 戳尾(dash) · 按住拖动超过 6px：提拉抛投撞墙扒墙</div>
+        </div>
+        <div class="telemetry-bar" id="telemetry-bar">
+          <span>状态: <strong id="hud-state">-</strong></span>
+          <span>帧姿: <strong id="hud-pose">-</strong></span>
+          <span>模式: <strong id="hud-mode">-</strong></span>
+          <span>坐标: <strong id="hud-pos">-</strong></span>
+          <span>速度: <strong id="hud-vel">-</strong></span>
+          <span>摆动: <strong id="hud-swing">0.00</strong></span>
+          <span>热区事件: <strong id="hud-event">none</strong></span>
+          <span>FPS: <strong id="hud-fps">0</strong></span>
+        </div>
+      </section>
+
+      <aside class="control-panel">
+        <section class="card">
+          <h2>核心开关与参数</h2>
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-privacy" />
+            <span>隐私守卫 <code>privacy.shield</code>（锁死蒙眼）</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-wander" />
+            <span>自动漫步 <code>autoWander</code>（散步折返）</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-debug" checked />
+            <span>调试叠加层（热区 / 锚点 / <code>headTopY</code>）</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="chk-slowmo" />
+            <span>0.5x 慢动作（逐帧细看跌落与步态）</span>
+          </label>
+          <label class="slider-row">
+            <span>整数缩放倍率：<strong id="scale-val">6x</strong></span>
+            <input type="range" id="range-scale" min="2" max="10" step="1" value="6" />
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>物理抛投快捷验证</h2>
+          <div class="btn-grid-2">
+            <button type="button" class="btn" id="btn-throw-right">向右抛投扒墙</button>
+            <button type="button" class="btn" id="btn-throw-left">向左抛投扒墙</button>
+            <button type="button" class="btn" id="btn-drop-high">高空坠落测试</button>
+            <button type="button" class="btn" id="btn-reset-pos">重置回地面居中</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>17 态手动预览（点画布或重置恢复物理）</h2>
+          <div class="state-grid" id="state-buttons"></div>
+        </section>
+
+        <section class="card">
+          <h2>热区图例</h2>
+          <ul class="legend-list">
+            <li><span class="swatch swatch-head"></span><strong>head</strong>：上方头区（摸头 → <code>happy</code>）</li>
+            <li><span class="swatch swatch-body"></span><strong>body</strong>：下前身躯（戳身 → <code>jump</code>）</li>
+            <li><span class="swatch swatch-tail"></span><strong>tail</strong>：下后鲸尾（戳尾 → <code>dash</code>）</li>
+            <li><span class="swatch swatch-anchor"></span><strong>anchor / headTopY</strong>：脚底锚点与头顶基线</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

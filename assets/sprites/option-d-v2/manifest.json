@@ -1,6 +1,6 @@
 {
   "name": "whale_maid_celeste_option_d_v2",
-  "version": "2.2-extracted-26f",
+  "version": "2.3-extracted-30f",
   "frame_width": 36,
   "frame_height": 34,
   "anchor_x": 20,
@@ -25,7 +25,7 @@
         "walk_5"
       ],
       "loop": true,
-      "durationMs": 105
+      "durationMs": 155
     },
     "jump": {
       "frames": [
@@ -106,6 +106,23 @@
       ],
       "loop": true,
       "durationMs": 420
+    },
+    "wall_enter": {
+      "frames": [
+        "wall_enter"
+      ],
+      "loop": false,
+      "durationMs": 240
+    },
+    "wall_peek": {
+      "frames": [
+        "wall_peek_0",
+        "wall_peek_1",
+        "wall_peek_0",
+        "wall_peek_shy"
+      ],
+      "loop": true,
+      "durationMs": 540
     },
     "floor_loaf": {
       "frames": [
@@ -391,6 +408,54 @@
     },
     {
       "index": 22,
+      "pose": "wall_enter",
+      "file": "frames/whale_wall_enter.png",
+      "headTopY": 6,
+      "contentBounds": {
+        "minX": 16,
+        "minY": 6,
+        "maxX": 31,
+        "maxY": 31
+      }
+    },
+    {
+      "index": 23,
+      "pose": "wall_peek_0",
+      "file": "frames/whale_wall_peek_0.png",
+      "headTopY": 8,
+      "contentBounds": {
+        "minX": 17,
+        "minY": 8,
+        "maxX": 31,
+        "maxY": 23
+      }
+    },
+    {
+      "index": 24,
+      "pose": "wall_peek_1",
+      "file": "frames/whale_wall_peek_1.png",
+      "headTopY": 9,
+      "contentBounds": {
+        "minX": 17,
+        "minY": 9,
+        "maxX": 31,
+        "maxY": 24
+      }
+    },
+    {
+      "index": 25,
+      "pose": "wall_peek_shy",
+      "file": "frames/whale_wall_peek_shy.png",
+      "headTopY": 8,
+      "contentBounds": {
+        "minX": 22,
+        "minY": 8,
+        "maxX": 31,
+        "maxY": 23
+      }
+    },
+    {
+      "index": 26,
       "pose": "floor_loaf_0",
       "file": "frames/whale_floor_loaf_0.png",
       "headTopY": 13,
@@ -402,7 +467,7 @@
       }
     },
     {
-      "index": 23,
+      "index": 27,
       "pose": "floor_loaf_1",
       "file": "frames/whale_floor_loaf_1.png",
       "headTopY": 14,
@@ -414,7 +479,7 @@
       }
     },
     {
-      "index": 24,
+      "index": 28,
       "pose": "cover_eyes_0",
       "file": "frames/whale_cover_eyes_0.png",
       "headTopY": 4,
@@ -426,7 +491,7 @@
       }
     },
     {
-      "index": 25,
+      "index": 29,
       "pose": "cover_eyes_1",
       "file": "frames/whale_cover_eyes_1.png",
       "headTopY": 5,
