@@ -10,8 +10,8 @@ last_verified: 2026-12-28
 
 ## 1. 定位、进度与环境快照
 * **定位**：`<REPO_ROOT>`（本机实际路径见不入库的 `AGENTS.local.md`），《Celeste》像素风鲸鱼娘动态桌宠（微内核，支持独立桌面与客户端嵌入，插件按需部署）。
-* **推进顺序**：① `packages/text-engine/`（已冻结 `milestone-p1-v1.0`）→ ② 动作与多帧步态（`TASK-004`/`005`/`006`）→ ③ 跟随、碰撞与双宿主。
-* **当前状态**：第一部分已冻结（`CORE-ASSET-01/02`、`CORE-TEXT-01..06`，`milestone-p1-v1.0`，`93/93`）；第二部分已完成归档（`RES-002`、`TASK-004` `32/32`、`TASK-005` `20/20`、`TASK-006` `39/39`，30 帧 `option-d-v2` 与 `hosts/pet-sandbox/`，全仓 **`184/184`**；参考档案 `REF-001`）；待确认是否冻结第二部分（`milestone-p2-v1.0`）并启动第三部分调研 `RES-003` 与 `TASK-007`。
+* **推进顺序**：① `packages/text-engine/`（已冻结 `milestone-p1-v1.0`）→ ② 动作与交互（已冻结 `milestone-p2-v1.0`）→ ③ 跟随、碰撞与双宿主。
+* **当前状态**：第一/二部分已冻结（`CORE-ASSET-01..04`、`CORE-TEXT-01..06`、`CORE-PET-01..06`，`milestone-p1-v1.0` / `milestone-p2-v1.0`，全仓 **`184/184`**，含 30 帧 `option-d-v2` 与 `hosts/pet-sandbox/`）；下一步推进第三部分开源调研 `RES-003` 与 `TASK-007`（透明点击穿透桌面宿主 + `headTopY` 字幕跟随）。
 * **运行环境**：Win10 `1920x1080`；Node `v20.17.0`；Python `3.9.0`（缺 `PyQt6` QtCore DLL）；Git `2.56.0`；**PowerShell 7.7.1（`pwsh`，支持 `&&` 与默认 UTF-8；给用户跑的命令首行必加 `cd "<本地仓库路径>"`，见 `AGENTS.local.md`）**。
 
 ## 2. 六条绝对红线

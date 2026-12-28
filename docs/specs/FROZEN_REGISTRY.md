@@ -3,7 +3,7 @@ tier: L1
 status: active
 max_lines: 140
 max_bytes: 7168
-last_verified: 2026-12-27
+last_verified: 2026-12-28
 ssot_scope: 核心归档模块锁定状态、SHA-256 基线与变更审批（CR）
 ---
 
@@ -26,6 +26,14 @@ ssot_scope: 核心归档模块锁定状态、SHA-256 基线与变更审批（CR�
 | `CORE-TEXT-04` | `packages/text-engine/layout.js` | v1.0 | `FROZEN` | `4a76154afa92691480a81f78d8f872eb5ea6b533e380efc07fb0eff0eed88526` | 手写笔记感排版与静态错落位姿（`test_renderer_sdk.mjs` 34/34） |
 | `CORE-TEXT-05` | `packages/text-engine/renderer.js` | v1.0 | `FROZEN` | `23304aeb182bf300a6425f6f22ecd86a459989eae0fa0dc68035d2715aae83b9` | 4 Pass 无框渲染与先上移再起烟（`test_renderer_sdk.mjs` 34/34） |
 | `CORE-TEXT-06` | `packages/text-engine/index.js` | v1.0 | `FROZEN` | `e2cbaf5dc4207e26d6cc7bf8aba0a5d269e08433c76c4d0fdfed479d22f1f5cb` | 统一 SDK 门面与优先级抢占总线（`test_renderer_sdk.mjs` 34/34） |
+| `CORE-ASSET-03` | `assets/sprites/option-d-v2/manifest.json` | v2.3 | `FROZEN` | `92c8355c8779adf0c881b6b4f051d2f2ca9609b184d969aec3b97c36af0568f9` | Option D v2 30 帧 17 clips 清单（`test_option_d_v2_assets.mjs` 20/20） |
+| `CORE-ASSET-04` | `assets/sprites/option-d-v2/whale_maid_v2_sheet.png` | v2.3 | `FROZEN` | `bf267d6c1d54c12a034e30a95f31db5eeee0e1909280b3d77da8216f1d2dae3e` | Option D v2 无损拼表 1080x34（冻结色板子集，30 帧含钻墙探头） |
+| `CORE-PET-01` | `packages/pet-renderer/atlas.js` | v1.0 | `FROZEN` | `3de933d3be792cdb294af375dfabd74fd6816bf1eb22b372bfe2fac9bb715ba7` | 图集解析、`headTopY` 扫描与对称锚点几何（`test_pet_renderer.mjs` 32/32） |
+| `CORE-PET-02` | `packages/pet-renderer/state-machine.js` | v1.1 | `FROZEN` | `b1265f30213523c946174f87e66e1b902e60beebaecfe7dc96077288a69a1075` | 表驱动 17 态状态机、隐私蒙眼与 15 帧回退（`test_pet_interaction.mjs` 39/39） |
+| `CORE-PET-03` | `packages/pet-renderer/renderer.js` | v1.0 | `FROZEN` | `2a683468e4fcf994f4288af5adcc7b66211131a5c408791ff6b4e7f34380ba62` | 整数倍近邻像素绘制与无旋转锚点镜像（`test_pet_renderer.mjs` 32/32） |
+| `CORE-PET-04` | `packages/pet-renderer/physics.js` | v1.0 | `FROZEN` | `493eeaac3c057de05bd08a93c247b1bdca46ffb8dff7a3c11879ee53d38e2420` | 体型自适应 2D 物理、四段跌落与扒墙钻墙（`test_pet_interaction.mjs` 39/39） |
+| `CORE-PET-05` | `packages/pet-renderer/interaction.js` | v1.0 | `FROZEN` | `bad8a6448911df0437318a52f469d8d8afcc280f3f28a02796858f8cc43555eb` | 三部位互斥镜像热区与点击/拖拽阈值分类（`test_pet_interaction.mjs` 39/39） |
+| `CORE-PET-06` | `packages/pet-renderer/index.js` | v1.1 | `FROZEN` | `3f4a072ace2cec10cea033102c93adce0d8f79c3d4d65f96247646651a4079ee` | `createPetRenderer` 兼容与 `createInteractivePet` 17 方法门面（39/39） |
 
 *(说明：新增 `FROZEN` 条目时，使用 `node -e "const c=require('crypto'),f=require('fs');console.log(c.createHash('sha256').update(f.readFileSync(process.argv[1])).digest('hex'))\" <path>` 生成精确 64 位 SHA-256 填入上表。)*
 
